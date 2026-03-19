@@ -1,24 +1,39 @@
 {
   "compilerOptions": {
-    "target": "ES2024",
-    "lib": ["ES2024"],
-    "module": "nodenext",
-    "moduleResolution": "NodeNext",
-    "rootDir": "./src",
-    "outDir": "./dist",
-    "baseUrl": ".",
+    // JavaScript target & features
+    "target": "ES2024", // Defines which JS version will be generated
+    "lib": ["ES2024"], // Defines available built-in APIs (modern JS features)
+
+    // Module system (Node.js)
+    "module": "nodenext", // Uses modern Node.js module system (ESM + CommonJS support)
+    "moduleResolution": "NodeNext", // Resolves imports the same way Node.js does
+
+    // Project structure
+    "rootDir": "./src", // Location of TypeScript source files
+    "outDir": "./dist", // Output folder for compiled JavaScript
+
+    // Path aliases (clean imports)
+    "baseUrl": ".", // Base directory for non-relative imports
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"] // Allows using "@/..." instead of long relative paths
     },
-    "types": ["node"],
-    "esModuleInterop": true,
-    "resolveJsonModule": true,
-    "forceConsistentCasingInFileNames": true,
-    "strict": true,
-    "skipLibCheck": true,
-    "sourceMap": true,
-    "noEmitOnError": true
+
+    // Types & compatibility
+    "types": ["node"], // Includes Node.js type definitions (process, fs, etc.)
+    "esModuleInterop": true, // Enables default imports from CommonJS modules
+    "resolveJsonModule": true, // Allows importing JSON files as modules
+
+    // Code safety & consistency
+    "forceConsistentCasingInFileNames": true, // Prevents case-sensitive import issues
+    "strict": true, // Enables all strict type-checking options
+
+    // Performance & build behavior
+    "skipLibCheck": true, // Skips type checking of node_modules (faster builds)
+    "sourceMap": true, // Generates source maps for debugging
+    "noEmitOnError": true // Prevents emitting JS if there are TypeScript errors
   },
-  "include": ["src/**/*.ts"],
-  "exclude": ["node_modules", "dist"]
+
+  // File control
+  "include": ["src/**/*.ts"], // Includes all TS files inside src
+  "exclude": ["node_modules", "dist"] // Excludes dependencies and build output
 }
